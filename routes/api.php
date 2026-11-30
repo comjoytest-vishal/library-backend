@@ -3,27 +3,36 @@
 
 require_once __DIR__ . '/../controllers/BookController.php';
 require_once __DIR__ . '/../controllers/StudentController.php';
+require_once __DIR__ . '/../controllers/AllocatedController.php';
+
 
 // Create controller instances
 $bookController = new BookController();
 $studentController = new StudentController();
+$allocatedController = new AllocatedController();
+
 
 // Get request method
 $method = $_SERVER['REQUEST_METHOD'];
 
+
 // Get requested URI
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+
 
 // Remove trailing slash
 $uri = rtrim($uri, '/');
 
+
 // API base path
 $basePath = '/library/backend/public/api';
+
 
 // Remove base path
 if (strpos($uri, $basePath) === 0) {
     $uri = substr($uri, strlen($basePath));
 }
+
 
 // Default route
 if ($uri === '') {
@@ -105,6 +114,28 @@ switch (true) {
     // DELETE: Delete student
     case $method === 'DELETE' && preg_match('/^\/students\/(\d+)$/', $uri, $matches):
         $response = $studentController->destroy((int) $matches[1]);
+        break;
+
+
+    // =====================================
+    // BOOK ALLOCATION API
+    // =====================================
+
+    // GET: Allocated books by class
+    case $method === 'GET' && $uri === '/allocations':
+        $response = $allocatedController->index();
+        break;
+
+    // POST: Allocate book to student
+    case $method === 'POST' && $uri === '/allocations':
+        $data = json_decode(file_get_contents('php://input'), true);
+        $response = $allocatedController->store($data ?? []);
+        break;
+
+    // DELETE: Remove book allocation
+    case $method === 'DELETE' && $uri === '/allocations':
+        $data = json_decode(file_get_contents('php://input'), true);
+        $response = $allocatedController->destroy($data ?? []);
         break;
 
 
