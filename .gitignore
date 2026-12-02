@@ -1,3 +1,7 @@
+# Composer dependencies
+/vendor/
+
+# Environment variables
 .env
 test-db.php
 test-book.php

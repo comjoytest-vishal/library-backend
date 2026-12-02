@@ -1,6 +1,6 @@
-
 <?php
 
+require_once __DIR__ . '/../middleware/AuthMiddleware.php';
 require_once __DIR__ . '/../controllers/BookController.php';
 require_once __DIR__ . '/../controllers/StudentController.php';
 require_once __DIR__ . '/../controllers/AllocatedController.php';
@@ -40,6 +40,34 @@ if ($uri === '') {
 }
 
 
+// Check authentication for protected routes
+$publicRoutes = [
+    '/login',
+    '/refresh',
+];
+
+$authenticatedUser = null;
+
+if (!in_array($uri, $publicRoutes, true)) {
+
+    $authenticatedUser = AuthMiddleware::authenticate();
+
+    if ($authenticatedUser === null) {
+
+        http_response_code(401);
+
+        header('Content-Type: application/json');
+
+        echo json_encode([
+            'status' => false,
+            'message' => 'Unauthorized. Please login.'
+        ]);
+
+        exit;
+    }
+}
+
+
 // Route handling
 switch (true) {
 
@@ -56,7 +84,12 @@ switch (true) {
 
     break;
 
+        // POST: Refresh access token
+case $method === 'POST' && $uri === '/refresh':
 
+    $response = $authController->refresh();
+
+    break;
 
     // =====================================
     // BOOKS API

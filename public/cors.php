@@ -11,6 +11,9 @@ $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 if (in_array($origin, $allowedOrigins, true)) {
     header("Access-Control-Allow-Origin: $origin");
     header("Vary: Origin");
+
+    // Allow browser to send and receive cookies
+    header("Access-Control-Allow-Credentials: true");
 }
 
 header("Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS");

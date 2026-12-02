@@ -1,0 +1,20 @@
+{
+    "name": "comjoyinfo/library-backend",
+    "description": "Library Management System Backend",
+    "type": "project",
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "Comjoyinfo\\LibraryBackend\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "jaggu"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "firebase/php-jwt": "^7.2"
+    }
+}
