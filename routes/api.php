@@ -4,13 +4,13 @@
 require_once __DIR__ . '/../controllers/BookController.php';
 require_once __DIR__ . '/../controllers/StudentController.php';
 require_once __DIR__ . '/../controllers/AllocatedController.php';
-
+require_once __DIR__ . '/../controllers/AuthController.php';
 
 // Create controller instances
 $bookController = new BookController();
 $studentController = new StudentController();
 $allocatedController = new AllocatedController();
-
+$authController = new AuthController();
 
 // Get request method
 $method = $_SERVER['REQUEST_METHOD'];
@@ -42,6 +42,21 @@ if ($uri === '') {
 
 // Route handling
 switch (true) {
+
+    // =====================================
+    // AUTHENTICATION API
+    // =====================================
+
+    // POST: Admin login
+    case $method === 'POST' && $uri === '/login':
+
+    $data = json_decode(file_get_contents('php://input'), true);
+
+    $response = $authController->login($data ?? []);
+
+    break;
+
+
 
     // =====================================
     // BOOKS API
