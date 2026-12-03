@@ -84,10 +84,20 @@ switch (true) {
 
     break;
 
-        // POST: Refresh access token
-case $method === 'POST' && $uri === '/refresh':
+    // POST: Refresh access token
+    case $method === 'POST' && $uri === '/refresh':
 
     $response = $authController->refresh();
+
+    break;
+
+    // GET: Check currently authenticated user
+    case $method === 'GET' && $uri === '/me':
+
+    $response = [
+        'status' => true,
+        'user' => $authenticatedUser
+    ];
 
     break;
 
