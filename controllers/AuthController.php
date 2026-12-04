@@ -160,4 +160,44 @@ class AuthController
             ];
         }
     }
+
+// =====================================
+// LOGOUT
+// =====================================
+
+public function logout(): array
+{
+    // Detect HTTPS connection
+    $isHttps = (
+        !empty($_SERVER['HTTPS']) &&
+        $_SERVER['HTTPS'] !== 'off'
+    );
+
+    // Delete Access Token Cookie
+    setcookie('access_token', '', [
+        'expires' => time() - 3600,
+        'path' => '/library/backend/public/api',
+        'secure' => $isHttps,
+        'httponly' => true,
+        'samesite' => 'Lax'
+    ]);
+
+    // Delete Refresh Token Cookie
+    setcookie('refresh_token', '', [
+        'expires' => time() - 3600,
+        'path' => '/library/backend/public/api',
+        'secure' => $isHttps,
+        'httponly' => true,
+        'samesite' => 'Lax'
+    ]);
+
+    http_response_code(200);
+
+    return [
+        'status' => true,
+        'message' => 'Logged out successfully.'
+    ];
+}
+
+
 }

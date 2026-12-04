@@ -91,6 +91,13 @@ switch (true) {
 
     break;
 
+    // POST: Admin logout
+    case $method === 'POST' && $uri === '/logout':
+
+    $response = $authController->logout();
+
+    break;
+
     // GET: Check currently authenticated user
     case $method === 'GET' && $uri === '/me':
 
