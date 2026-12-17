@@ -203,6 +203,33 @@ switch (true) {
         $response = $allocatedController->destroy($data ?? []);
         break;
 
+    // =====================================
+    // KIT STOCK API
+    // =====================================
+
+    // GET: Kit stock quantities
+    case $method === 'GET' && $uri === '/kits':
+        require_once __DIR__ . '/../controllers/KitController.php';
+        $kitController = new KitController();
+        $response = $kitController->index();
+        break;
+
+    // POST: Create or update kit stock quantities
+    case $method === 'POST' && $uri === '/kits':
+        require_once __DIR__ . '/../controllers/KitController.php';
+        $kitController = new KitController();
+        $data = json_decode(file_get_contents('php://input'), true);
+        $response = $kitController->store($data ?? []);
+        break;
+
+    // PUT: Correct kit stock quantities
+    case $method === 'PUT' && $uri === '/kits':
+        require_once __DIR__ . '/../controllers/KitController.php';
+        $kitController = new KitController();
+        $data = json_decode(file_get_contents('php://input'), true);
+        $response = $kitController->update($data ?? []);
+        break;
+
 
     // =====================================
     // ROUTE NOT FOUND

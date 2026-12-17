@@ -13,7 +13,8 @@ class Allocated extends Model
     {
         $sql = "SELECT
                     allocated.student_id,
-                    allocated.book_id
+                    allocated.book_id,
+                    allocated.created_at
                 FROM allocated
                 INNER JOIN students
                     ON allocated.student_id = students.id
