@@ -230,6 +230,21 @@ switch (true) {
         $response = $kitController->update($data ?? []);
         break;
 
+    // GET: Students and kit distribution by class
+    case $method === 'GET' && $uri === '/kit-distributions':
+        require_once __DIR__ . '/../controllers/KitDistributionController.php';
+        $kitDistributionController = new KitDistributionController();
+        $response = $kitDistributionController->index();
+        break;
+
+    // POST: Save kit items received by a student
+    case $method === 'POST' && $uri === '/kit-distributions':
+        require_once __DIR__ . '/../controllers/KitDistributionController.php';
+        $kitDistributionController = new KitDistributionController();
+        $data = json_decode(file_get_contents('php://input'), true);
+        $response = $kitDistributionController->store($data ?? []);
+        break;
+
 
     // =====================================
     // ROUTE NOT FOUND
